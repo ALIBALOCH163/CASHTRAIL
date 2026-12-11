@@ -52,7 +52,7 @@ var RAW=[["O1","Ayesha K.","Lahore","Lawn Suit","FastEx","d",1,0,14,9],["O2","Sa
 var ORDERS=RAW.map(function(r){return{id:r[0],name:r[1],city:r[2],prod:r[3],courier:r[4],st:r[5],addrOk:r[6],prev:r[7],hour:r[8],ago:r[9],price:PRODUCTS[r[3]].price}});
 var NEW=[["N1","Sadia W.","Karachi","Lawn Suit","SwiftGo","n",0,2,3,0],["N2","Amna P.","Lahore","Hijab Set","FastEx","n",1,0,15,0],["N3","Tahira G.","Quetta","Handbag","SwiftGo","n",0,1,22,0]].map(function(r){return{id:r[0],name:r[1],city:r[2],prod:r[3],courier:r[4],st:"n",addrOk:r[6],prev:r[7],hour:r[8],ago:0,price:PRODUCTS[r[3]].price}});
 var STATEMENT={O1:3500,O3:1800,O4:1200,O7:1800,O13:1200,O12:2000};
-var API_URL="https://s2zhuvnz7h.execute-api.eu-north-1.amazonaws.com";var GEMINI_MODEL="gemini-2.5-flash";
+var API_URL="https://s2zhuvnz7h.execute-api.eu-north-1.amazonaws.com";var GEMINI_MODEL="gemini-3.5-flash-lite";
 var S={tab:"radar",loaded:false,sent:false,dec:{},toast:"",busy:false,err:""};
 function rs(n){return"Rs "+Math.round(n).toLocaleString("en-PK")}
 function esc(t){return String(t).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
