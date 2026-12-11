@@ -1,9 +1,8 @@
-# CASHTRAIL
 # CashTrail
 
 **Track:** Orders & Operations (with a touch of Growth)
 **Built for:** AWSome Build Hackathon 1.0, GIKI
-
+**Team:** [BALOCH] - [ALI BALOCH]
 
 ## Who it is for
 Pakistani social-media sellers (Instagram, Facebook, WhatsApp) who sell with cash on delivery (COD) and ship through couriers such as FastEx and SwiftGo.
@@ -29,14 +28,14 @@ Pakistani social-media sellers (Instagram, Facebook, WhatsApp) who sell with cas
 ## AWS design
 | Part | Service |
 |---|---|
-| Reads the statement photo (handwritten or printed; Urdu, English or Roman Urdu) | Amazon Bedrock (Claude, image input) |
-| Logic behind the API | AWS Lambda |
+| Reads the statement photo (handwritten or printed; Urdu, English or Roman Urdu) | Google Gemini API, called from the Lambda |
+| Logic behind the API (calls Gemini, saves results) | AWS Lambda |
 | Public endpoint | Amazon API Gateway (HTTP API) |
 | Saves statements | Amazon DynamoDB |
 
 Code is in `backend/lambda_function.py`. Setup steps are in `backend/DEPLOY.md`.
 
-**AWS status:** Code is written for all four services above, but it is not fully deployed because our AWS account verification (payment and phone) failed. The live demo uses the built-in fake sample statement, and the photo reader can run on a Gemini API key as a backup.
+**AWS status:** AWS Lambda, API Gateway and DynamoDB are deployed in eu-north-1 (Stockholm). We could not use Amazon Bedrock because our account does not have access to it, so the Lambda reads the photo with the Gemini API instead. [EDIT THIS LINE IF SOMETHING IS NOT DEPLOYED]
 
 ## How to run it
 1. Open `index.html` in a browser (works on a phone too).
