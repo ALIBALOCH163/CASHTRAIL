@@ -10,7 +10,8 @@ from boto3.dynamodb.conditions import Key
 
 table = boto3.resource("dynamodb").Table(os.environ.get("TABLE", "CashTrail"))
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODEL", "gemini-3.5-flash-lite,gemini-3.5-flash,gemini-3.6-flash").split(",")]
 
 PROMPT = """This is a photo of a courier company's payment statement from Pakistan.
 It may be handwritten or printed, in English, Urdu or Roman Urdu.
@@ -32,23 +33,31 @@ def reply(code, body):
 def read_statement(image_b64, media_type):
     if not GEMINI_KEY:
         raise RuntimeError("GEMINI_API_KEY is not set in Lambda environment variables")
-    url = ("https://generativelanguage.googleapis.com/v1beta/models/"
-           + GEMINI_MODEL + ":generateContent")
-    payload = {
+    payload = json.dumps({
         "contents": [{"parts": [
             {"inline_data": {"mime_type": media_type, "data": image_b64}},
             {"text": PROMPT},
         ]}],
         "generationConfig": {"temperature": 0},
-    }
-    req = urllib.request.Request(
-        url, data=json.dumps(payload).encode("utf-8"), method="POST",
-        headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:
-        raise RuntimeError("Gemini error %s: %s" % (e.code, e.read().decode("utf-8")[:150]))
+    }).encode("utf-8")
+    data, last_err = None, ""
+    for model in GEMINI_MODELS:
+        url = ("https://generativelanguage.googleapis.com/v1beta/models/"
+               + model + ":generateContent")
+        req = urllib.request.Request(
+            url, data=payload, method="POST",
+            headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=26) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            last_err = "Gemini error %s (%s): %s" % (e.code, model, e.read().decode("utf-8")[:300])
+            if e.code == 404:  # model retired for this key, try the next one
+                continue
+            raise RuntimeError(last_err)
+    if data is None:
+        raise RuntimeError(last_err or "No Gemini model worked")
     parts = data["candidates"][0]["content"]["parts"]
     text = "".join(p.get("text", "") for p in parts)
     rows = json.loads(text[text.index("["): text.rindex("]") + 1])
