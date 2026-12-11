@@ -2,8 +2,7 @@
 
 **Track:** Orders & Operations (with a touch of Growth)
 **Built for:** AWSome Build Hackathon 1.0, GIKI
-**Team:** [BALOCH] - [ALI BALOCH]
-
+**Team:** [BALOCH] - ALI BALOCH
 ## Who it is for
 Pakistani social-media sellers (Instagram, Facebook, WhatsApp) who sell with cash on delivery (COD) and ship through couriers such as FastEx and SwiftGo.
 
@@ -35,7 +34,7 @@ Pakistani social-media sellers (Instagram, Facebook, WhatsApp) who sell with cas
 
 Code is in `backend/lambda_function.py`. Setup steps are in `backend/DEPLOY.md`.
 
-**AWS status:** AWS Lambda, API Gateway and DynamoDB are deployed in eu-north-1 (Stockholm). We could not use Amazon Bedrock because our account does not have access to it, so the Lambda reads the photo with the Gemini API instead. [EDIT THIS LINE IF SOMETHING IS NOT DEPLOYED]
+**AWS status:** AWS Lambda, API Gateway and DynamoDB are deployed in eu-north-1 (Stockholm). We could not use Amazon Bedrock because our account does not have access to it, so the Lambda reads the photo with the Gemini API instead (model `gemini-3.5-flash-lite`, with automatic fallback to other Gemini models if one is retired). Tested end to end with a made-up printed statement and a made-up handwritten-style statement.
 
 ## How to run it
 1. Open `index.html` in a browser (works on a phone too).
@@ -44,6 +43,6 @@ Code is in `backend/lambda_function.py`. Setup steps are in `backend/DEPLOY.md`.
 4. To read a real photo: either paste the deployed API URL into `var API_URL=""` near the top of the script, or paste a Gemini API key in the Statement tab.
 
 ## Honest notes
-- Built during the hackathon with help from an AI assistant (Claude) for code and planning.
+- Built during the hackathon with help from an AI assistant (Claude) for code and .
 - No code from earlier projects was reused.
 - Not built yet: direct courier integrations, a cash-flow calendar, a courier report card.
